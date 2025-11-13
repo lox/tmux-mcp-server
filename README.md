@@ -59,6 +59,18 @@ This project uses [Hermit](https://cashapp.github.io/hermit/) for managing devel
 . bin/activate-hermit
 ```
 
+## Configuration
+
+The server can be configured with environment variables:
+
+- `TMUX_MCP_WIDTH` - Terminal width in columns (default: 80)
+- `TMUX_MCP_HEIGHT` - Terminal height in rows (default: 24)
+
+Example:
+```bash
+TMUX_MCP_WIDTH=120 TMUX_MCP_HEIGHT=40 go run ./cmd/tmux-mcp-server
+```
+
 ## Requirements
 
 - Go 1.24.2+

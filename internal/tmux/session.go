@@ -2,6 +2,7 @@ package tmux
 
 import (
 	"fmt"
+	"os"
 	"os/exec"
 	"strconv"
 	"strings"
@@ -16,10 +17,30 @@ func CheckTmuxAvailable() error {
 	return nil
 }
 
+// getDimensions reads terminal dimensions from environment variables
+func getDimensions() (width, height string) {
+	width = "80"
+	height = "24"
+
+	if w := os.Getenv("TMUX_MCP_WIDTH"); w != "" {
+		if _, err := strconv.Atoi(w); err == nil {
+			width = w
+		}
+	}
+
+	if h := os.Getenv("TMUX_MCP_HEIGHT"); h != "" {
+		if _, err := strconv.Atoi(h); err == nil {
+			height = h
+		}
+	}
+
+	return width, height
+}
+
 // StartSession creates a new session with the given name
 func StartSession(sessionName, command, workingDir string) error {
-	// Use tmux directly to match the expected sessionName exactly
-	args := []string{"new-session", "-d", "-s", sessionName, "-x", "80", "-y", "24"}
+	width, height := getDimensions()
+	args := []string{"new-session", "-d", "-s", sessionName, "-x", width, "-y", height}
 
 	if workingDir != "" {
 		args = append(args, "-c", workingDir)
